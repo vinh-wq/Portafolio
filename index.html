@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Idioma: ?lang=en|es en la URL → elección guardada → idioma del navegador -->
+  <script>!function(){var d=document.documentElement,k="portafolio:lang",l;try{l=new URLSearchParams(location.search).get("lang")}catch(e){}if(l!=="en"&&l!=="es"){try{l=localStorage.getItem(k)}catch(e){}}if(l!=="en"&&l!=="es"){var n=(navigator.languages&&navigator.languages[0])||navigator.language||"es";l=/^es\b/i.test(n)?"es":"en"}d.lang=l;if(l==="en"){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},1500)}}();</script>
   <title>Brandon · Diseño y desarrollo web</title>
   <meta name="description" content="Portafolio de Brandon, desarrollador web. Proyectos, tecnologías y contacto.">
   <meta name="theme-color" content="#F8F8F6">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171717'/%3E%3Ctext x='16' y='23' font-size='20' font-family='sans-serif' font-weight='600' text-anchor='middle' fill='%23F8F8F6'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171717'/%3E%3Ctext x='16' y='23' font-size='20' font-family='sans-serif' font-weight='600' text-anchor='middle' fill='%23F8F8F6'%3EB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,20 +16,28 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
 
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="site-header__brand" href="#inicio">Brandon</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
-      <nav class="site-nav" id="menu" aria-label="Principal">
-        <ul class="site-nav__list">
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#proyectos">Proyectos</a></li>
-          <li><a href="#sobre-mi">Sobre mí</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-      </nav>
+      <div class="site-header__end">
+        <nav class="site-nav" id="menu" aria-label="Principal" data-i18n-aria="navLabel">
+          <ul class="site-nav__list">
+            <li><a href="#inicio" data-i18n="navHome">Inicio</a></li>
+            <li><a href="#proyectos" data-i18n="navProjects">Proyectos</a></li>
+            <li><a href="#sobre-mi" data-i18n="navAbout">Sobre mí</a></li>
+            <li><a href="#contacto" data-i18n="navContact">Contacto</a></li>
+          </ul>
+        </nav>
+        <!-- Selector de idioma: siempre visible, también en móvil -->
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.8 1.7 2.6 3.7 2.6 6S9.8 12.3 8 14M8 2C6.2 3.7 5.4 5.7 5.4 8s.8 4.3 2.6 6"/></svg>
+          <button type="button" data-lang="es" lang="es" aria-pressed="true" title="Español">ES</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      </div>
     </div>
   </header>
 
@@ -36,15 +46,15 @@
     <!-- INICIO -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="container">
-        <p class="availability"><span class="availability__dot" aria-hidden="true"></span>Disponible para proyectos</p>
+        <p class="availability"><span class="availability__dot" aria-hidden="true"></span><span data-i18n="available">Disponible para proyectos</span></p>
         <h1 class="hero__title" id="hero-title">
-          Hola, soy Brandon.
-          <span class="hero__title-muted">Diseño y desarrollo experiencias web.</span>
+          <span data-i18n="heroHello">Hola, soy Brandon.</span>
+          <span class="hero__title-muted" data-i18n="heroRole">Diseño y desarrollo experiencias web.</span>
         </h1>
-        <p class="hero__text">Me gusta construir páginas web que sean funcionales, visualmente atractivas y fáciles de utilizar. Actualmente estoy aprendiendo, experimentando y desarrollando nuevos proyectos.</p>
+        <p class="hero__text" data-i18n="heroText">Me gusta construir páginas web que sean funcionales, visualmente atractivas y fáciles de utilizar. Actualmente estoy aprendiendo, experimentando y desarrollando nuevos proyectos.</p>
         <div class="hero__actions">
-          <a class="button button--primary" href="#proyectos">Ver proyectos</a>
-          <a class="button button--ghost" href="#contacto">Contactarme</a>
+          <a class="button button--primary" href="#proyectos" data-i18n="ctaProjects">Ver proyectos</a>
+          <a class="button button--ghost" href="#contacto" data-i18n="ctaContact">Contactarme</a>
         </div>
       </div>
     </section>
@@ -53,83 +63,78 @@
     <section class="section" id="proyectos" aria-labelledby="proyectos-title">
       <div class="container">
         <header class="section__head">
-          <h2 class="section__title" id="proyectos-title">Proyectos</h2>
-          <p class="section__note">Una selección de lo que he construido. Cada uno es un paso en mi aprendizaje.</p>
+          <h2 class="section__title" id="proyectos-title" data-i18n="navProjects">Proyectos</h2>
+          <p class="section__note" data-i18n="projectsNote">Una selección de lo que he construido. Cada uno es un paso en mi aprendizaje.</p>
         </header>
 
         <!--
           CÓMO AÑADIR UN PROYECTO
           1. Copia un bloque <article class="project"> completo.
           2. Guarda la captura en la carpeta assets/ (por ejemplo assets/mi-proyecto.png).
-          3. Reemplaza el <div class="project__media is-empty"> por:
-             <div class="project__media"><img src="assets/mi-proyecto.png" alt="Descripción de la captura" width="1600" height="1000" loading="lazy"></div>
-          4. Cambia nombre, descripción, tecnologías y enlaces.
-          5. Si el proyecto no tiene código público, borra el enlace "Código fuente".
+          3. Cambia la imagen, el nombre, la descripción, las tecnologías y el enlace.
+          4. Cambia las claves data-i18n (p. ej. "p4Title", "p4Text", "p4Alt") y añade
+             esos textos en español y en inglés en js/main.js.
         -->
 
-       <article class="project">
-  <div class="project__media"><img src="assets/mareabistro.png" alt="Página de inicio de Marea Bistro" width="1600" height="1000" loading="lazy"></div>
-  <div class="project__body">
-    <h3 class="project__title">Restaurante "Marea Bistro"
-    </h3>
-    <p class="project__text">Descripción breve: qué problema resuelve o qué quería aprender con este proyecto.</p>
-    <ul class="tech-list" aria-label="Tecnologías utilizadas">
-      <li>HTML</li><li>CSS</li><li>JavaScript</li>
-    </ul>
-    <p class="project__links">
-      <a href="https://mareabistrorest.vercel.app/">Ver proyecto</a>
-    </p>
-  </div>
-</article>
+        <article class="project">
+          <div class="project__media"><img src="assets/mareabistro.png" alt="Página de inicio de Marea Bistro" data-i18n-alt="p1Alt" width="1600" height="1000" loading="lazy"></div>
+          <div class="project__body">
+            <h3 class="project__title" data-i18n="p1Title">Restaurante «Marea Bistro»</h3>
+            <p class="project__text" data-i18n="p1Text">Sitio para un bistró mediterráneo de mariscos: historia, carta, galería y un formulario de reservas que arma el mensaje y lo envía por WhatsApp.</p>
+            <ul class="tech-list" aria-label="Tecnologías utilizadas" data-i18n-aria="techUsed">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+            <p class="project__links">
+              <a href="https://mareabistrorest.vercel.app/" data-i18n="viewProject">Ver proyecto</a>
+            </p>
+          </div>
+        </article>
 
-     <article class="project">
-  <div class="project__media"><img src="assets/asfaltotienda.png" alt="Página de inicio de Marea Bistro" width="1600" height="1000" loading="lazy"></div>
-  <div class="project__body">
-    <h3 class="project__title">Tienda de ropa "Astalfo"</h3>
-    <p class="project__text">Descripción breve: qué problema resuelve o qué quería aprender con este proyecto.</p>
-    <ul class="tech-list" aria-label="Tecnologías utilizadas">
-      <li>HTML</li><li>CSS</li><li>JavaScript</li>
-    </ul>
-    <p class="project__links">
-      <a href="https://asfalto-clothshop.vercel.app/">Ver proyecto</a>
-    </p>
-  </div>
-</article>
+        <article class="project">
+          <div class="project__media"><img src="assets/asfaltotienda.png" alt="Página de inicio de la tienda Asfalto" data-i18n-alt="p2Alt" width="1600" height="1000" loading="lazy"></div>
+          <div class="project__body">
+            <h3 class="project__title" data-i18n="p2Title">Tienda de ropa «Asfalto»</h3>
+            <p class="project__text" data-i18n="p2Text">Tienda de streetwear con catálogo, búsqueda, lookbook con puntos de compra, bolsa de compras y un checkout de demostración.</p>
+            <ul class="tech-list" aria-label="Tecnologías utilizadas" data-i18n-aria="techUsed">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+            <p class="project__links">
+              <a href="https://asfalto-clothshop.vercel.app/" data-i18n="viewProject">Ver proyecto</a>
+            </p>
+          </div>
+        </article>
 
-  <article class="project">
-  <div class="project__media"><img src="assets/tramo.png" alt="Página de inicio de Marea Bistro" width="1600" height="1000" loading="lazy"></div>
-  <div class="project__body">
-    <h3 class="project__title">"Tramo" Renta de vehiculos</h3>
-    <p class="project__text">Descripción breve: qué problema resuelve o qué quería aprender con este proyecto.</p>
-    <ul class="tech-list" aria-label="Tecnologías utilizadas">
-      <li>HTML</li><li>CSS</li><li>JavaScript</li>
-    </ul>
-    <p class="project__links">
-      <a href="https://tramorentacar.vercel.app/">Ver proyecto</a>
-    </p>
-  </div>
-</article>
+        <article class="project">
+          <div class="project__media"><img src="assets/tramo.png" alt="Página de inicio de Tramo, renta de vehículos" data-i18n-alt="p3Alt" width="1600" height="1000" loading="lazy"></div>
+          <div class="project__body">
+            <h3 class="project__title" data-i18n="p3Title">«Tramo», renta de vehículos</h3>
+            <p class="project__text" data-i18n="p3Text">Renta de autos en Dallas con cotizador por fechas, disponibilidad en vivo, precio con extras e impuestos, y versión en inglés.</p>
+            <ul class="tech-list" aria-label="Tecnologías utilizadas" data-i18n-aria="techUsed">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+            <p class="project__links">
+              <a href="https://tramorentacar.vercel.app/" data-i18n="viewProject">Ver proyecto</a>
+            </p>
+          </div>
+        </article>
       </div>
     </section>
-
-    
 
     <!-- SOBRE MÍ + TECNOLOGÍAS -->
     <section class="section" id="sobre-mi" aria-labelledby="sobre-title">
       <div class="container split">
-        <h2 class="section__title" id="sobre-title">Sobre mí</h2>
+        <h2 class="section__title" id="sobre-title" data-i18n="navAbout">Sobre mí</h2>
         <div class="split__content">
-          <p class="lead">Soy una persona curiosa, autodidacta y apasionada por aprender cosas nuevas. Me interesa el desarrollo web, el diseño de interfaces y la tecnología.</p>
-          <p>Disfruto experimentar, resolver problemas y convertir ideas en proyectos funcionales. Mi objetivo es seguir mejorando mis habilidades y construir experiencias digitales cada vez mejores.</p>
+          <p class="lead" data-i18n="aboutLead">Soy una persona curiosa, autodidacta y apasionada por aprender cosas nuevas. Me interesa el desarrollo web, el diseño de interfaces y la tecnología.</p>
+          <p data-i18n="aboutText">Disfruto experimentar, resolver problemas y convertir ideas en proyectos funcionales. Mi objetivo es seguir mejorando mis habilidades y construir experiencias digitales cada vez mejores.</p>
 
-          <h3 class="subtitle">Tecnologías</h3>
-          <!-- Edita, añade o elimina <li>. Mantén la descripción honesta y corta. -->
+          <h3 class="subtitle" data-i18n="techTitle">Tecnologías</h3>
           <ul class="skills">
-            <li><span class="skills__name">HTML</span><span class="skills__note">Estructura y semántica</span></li>
-            <li><span class="skills__name">CSS</span><span class="skills__note">Maquetación y estilos</span></li>
-            <li><span class="skills__name">JavaScript</span><span class="skills__note">Interacción en el navegador</span></li>
-            <li><span class="skills__name">Responsive Design</span><span class="skills__note">Adaptar páginas a cualquier pantalla</span></li>
-            <li><span class="skills__name">Git y GitHub</span><span class="skills__note">Control de versiones</span></li>
+            <li><span class="skills__name">HTML</span><span class="skills__note" data-i18n="skHtml">Estructura y semántica</span></li>
+            <li><span class="skills__name">CSS</span><span class="skills__note" data-i18n="skCss">Maquetación y estilos</span></li>
+            <li><span class="skills__name">JavaScript</span><span class="skills__note" data-i18n="skJs">Interacción en el navegador</span></li>
+            <li><span class="skills__name">Responsive Design</span><span class="skills__note" data-i18n="skResp">Adaptar páginas a cualquier pantalla</span></li>
+            <li><span class="skills__name" data-i18n="skGitName">Git y GitHub</span><span class="skills__note" data-i18n="skGit">Control de versiones</span></li>
           </ul>
         </div>
       </div>
@@ -138,14 +143,12 @@
     <!-- CONTACTO -->
     <section class="section" id="contacto" aria-labelledby="contacto-title">
       <div class="container split">
-        <h2 class="section__title" id="contacto-title">Contacto</h2>
+        <h2 class="section__title" id="contacto-title" data-i18n="navContact">Contacto</h2>
         <div class="split__content">
-          <p class="lead">¿Tienes una idea o un proyecto en mente? Hablemos.</p>
-          <!-- Sustituye los enlaces y el texto visible por tus datos reales. -->
+          <p class="lead" data-i18n="contactLead">¿Tienes una idea o un proyecto en mente? Hablemos.</p>
           <ul class="contact-list">
-            <li><a href="mail:b.romerofx4@gmail.com"><span>Correo electrónico</span><span>b.romerofx4@gmail.com</span></a></li>
+            <li><a href="mailto:b.romerofx4@gmail.com"><span data-i18n="email">Correo electrónico</span><span>b.romerofx4@gmail.com</span></a></li>
             <li><a href="https://wa.me/50375746528" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><span>+503 7574-6528</span></a></li>
-            
           </ul>
         </div>
       </div>
@@ -154,7 +157,7 @@
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p>Diseñado y desarrollado por Brandon.</p>
+      <p data-i18n="footer">Diseñado y desarrollado por Brandon.</p>
       <p>© <span id="year">2026</span></p>
     </div>
   </footer>
